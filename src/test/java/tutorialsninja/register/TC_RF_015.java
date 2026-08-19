@@ -17,12 +17,16 @@ import org.testng.annotations.Test;
 public class TC_RF_015 
 {
 	WebDriver driver;
-	String url = "jdbc:mysql://localhost:3307/opencart";
-    String username = "root";
-    String password = "";  
+//	String url = "jdbc:mysql://localhost:3307/opencart";
+//    String username = "root";
+//    String password = "";  
 	@Test
 	public void ResgisterUserStoreInDB()
 	{
+		String url = "jdbc:mysql://localhost:3307/opencart";
+	    String username = "root";
+	    String password = "";
+	    
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

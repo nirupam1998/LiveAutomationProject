@@ -6,9 +6,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import Utils.CommonUtils;
 
@@ -47,14 +47,15 @@ public class TC_RF_019
 		 {
 			 WebElement fname = driver.findElement(By.xpath("//input[@id='input-firstname']"));
 			 WebElement lname = driver.findElement(By.xpath("//input[@id='input-lastname']"));
-			 WebElement email = driver.findElement(By.xpath("//input[@id='input-lastname']"));
+			 WebElement email = driver.findElement(By.xpath("//input[@id='input-email']"));
 			 WebElement telephone = driver.findElement(By.xpath("//input[@id='input-telephone']"));
 			 
-			 
-			 Assert.assertEquals(fname.getDomAttribute("value"),enterFirstname.trim());
-			 Assert.assertEquals(lname.getDomAttribute("value"), enterLastname.trim());
-			 Assert.assertEquals(telephone.getDomAttribute("value"),enterTelephone.trim());
-			 Assert.assertEquals(email.getDomAttribute("value"), enterEmail.trim());
+			 SoftAssert softAssert = new SoftAssert();
+			 softAssert.assertEquals(fname.getDomAttribute("value"),enterFirstname.trim());
+			 softAssert.assertEquals(lname.getDomAttribute("value"), enterLastname.trim());
+			 softAssert.assertEquals(telephone.getDomAttribute("value"),enterTelephone.trim());
+			 softAssert.assertEquals(email.getDomAttribute("value"), enterEmail.trim());
+			 softAssert.assertAll();
 		 }
 
 	}
