@@ -7,7 +7,7 @@
         <methods>
           <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="tryRegisterWithWrongFormatingEmail"/>
+          <include name="registerWithNewsletterFieldYes"/>
         </methods>
       </class> <!-- tests.Register -->
     </classes>

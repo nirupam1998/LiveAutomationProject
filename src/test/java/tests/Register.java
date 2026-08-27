@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Properties;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -31,11 +32,22 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import Utils.CommonUtils;
+import pages.MyAccountPage;
+import pages.NewsletterSubscription;
+import pages.AccountSuccess;
+import pages.HeaderOptions;
+import pages.RegisterPage;
 
 
 public class Register 
 {
 	WebDriver driver;
+	Properties prop;
+	RegisterPage registerPage;
+	HeaderOptions headerOptions;
+	AccountSuccess accountSuccess;
+	MyAccountPage myaccountPage;
+	NewsletterSubscription newsletterSubscription;
 	@AfterMethod
 	void tearDown() throws InterruptedException
 	{
@@ -53,14 +65,15 @@ public class Register
 	    }
 	}
 	@BeforeMethod
-	public void setUp(Method method) {
+	public void setUp(Method method) throws IOException {
 		if (method.getName().equals("amazonEmailVarification")
 				|| method.getName().equals("differentWaysOfNavigateRegisterAccountPage")
 				|| method.getName().equals("ResgisterUserStoreInDB")) {
 			return;
 		}
-		//driver = new ChromeDriver();
-		String browser = "ChroMe";
+		prop = CommonUtils.loadProperties();  // load properties file
+		String browser = prop.getProperty("browserName"); // Fatch browser name from properties file
+		
 		switch(browser.toLowerCase())
 		 {
 		 	case "chrome": 
@@ -75,11 +88,12 @@ public class Register
 		 }
 		driver.manage().window().maximize();
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
-		driver.get("https://tutorialsninja.com/demo/");
+		driver.get(prop.getProperty("AppURL")); //Fetch from property file
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-		driver.findElement(By.xpath("//a[@title='My Account']")).click();
-		driver.findElement(By.xpath("//a[normalize-space()='Register']")).click();
+		headerOptions = new HeaderOptions(driver);
+		headerOptions.clickMyAccountDropMenu();   //==> Alternate code: //driver.findElement(By.xpath("//a[@title='My Account']")).click();
+		registerPage = headerOptions.clickRegisterOption();  //==> Alternate code: //driver.findElement(By.xpath("//a[normalize-space()='Register']")).click();	
 	}
 	
 	@Test(priority = 1)
@@ -87,32 +101,44 @@ public class Register
 	 {
 		 
 		 
-		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Nirupam");
-		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Majumdar");
-		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
-		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("795429746");
-		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("1587eoRT$#op");
-		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("1587eoRT$#op");
-		 driver.findElement(By.xpath("//input[@name='agree']")).click();
-		 driver.findElement(By.xpath("//input[@value='Continue']")).click();
+//		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+//		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
+//		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
+//		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+//		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+//		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
+//		 driver.findElement(By.xpath("//input[@name='agree']")).click();
+//		 driver.findElement(By.xpath("//input[@value='Continue']")).click();
 		 
+		registerPage.enterFristName(prop.getProperty("fristName"));
+		registerPage.enterLastName(prop.getProperty("lastName"));
+		registerPage.enterEmail(CommonUtils.randomEmailGenerate());
+		registerPage.enterTelephone(prop.getProperty("telephone"));
+		registerPage.enterPassword(prop.getProperty("password"));
+		registerPage.enterConfirmPassword(prop.getProperty("confirmPassword"));
+		registerPage.selectPrivacyPolicy();
+		registerPage.clickContinueButton();
 		
-		 //driver.findElement(By.xpath("//a[@class='list-group-item'][normalize-space()='Logout']")).isDisplayed();
-		Assert.assertEquals(driver.findElement(By.xpath("//a[@class='list-group-item'][normalize-space()='Logout']")).isDisplayed(), true); //log out button check
+		//Assert.assertEquals(driver.findElement(By.xpath("//a[@class='list-group-item'][normalize-space()='Logout']")).isDisplayed(), true); //log out button check
+		accountSuccess = new AccountSuccess(driver);
+		Assert.assertTrue(accountSuccess.logoutIsDisplay());
 		
 		//Success display check
-		Assert.assertTrue(driver.findElement(By.xpath("//a[normalize-space()='Success']")).isDisplayed());
+		//Assert.assertTrue(driver.findElement(By.xpath("//a[normalize-space()='Success']")).isDisplayed());
+		Assert.assertTrue(accountSuccess.breacumSuccessIsDisplay());
 		
 		String ExpectedHeading = "Your Account Has Been Created!";
-		//driver.findElement(By.xpath("//div[@id='content']/h1")).getText();
-		Assert.assertEquals(driver.findElement(By.xpath("//h1[normalize-space()='Your Account Has Been Created!']")).getText(), ExpectedHeading);
+		//Assert.assertEquals(driver.findElement(By.xpath("//h1[normalize-space()='Your Account Has Been Created!']")).getText(), ExpectedHeading);
+		Assert.assertEquals(accountSuccess.getHeading(),ExpectedHeading);
 		
 		String ExpectedMessageOne = "Congratulations! Your new account has been successfully created!";
 		String ExpectedMessageTwo = "You can now take advantage of member privileges to enhance your online shopping experience with us.";
 		String ExpectedMessageThree = "If you have ANY questions about the operation of this online shop, please e-mail the store owner.";
 		String ExpectedMessageFour = "A confirmation has been sent to the provided e-mail address. If you have not received it within the hour, please contact us.";
 		// Collect actual messages from the page
-		List<WebElement> temp = driver.findElements(By.xpath("//div[@id='content']/p"));
+		//List<WebElement> temp = driver.findElements(By.xpath("//div[@id='content']/p"));
+		List<WebElement> temp = accountSuccess.listOfMessages();
+		
 		// Convert WebElements to Strings
 		List<String> actualMessages = new ArrayList<>();
 		for (WebElement el : temp) {
@@ -123,6 +149,11 @@ public class Register
 		Assert.assertEquals(actualMessages.get(1), ExpectedMessageTwo);
 		Assert.assertEquals(actualMessages.get(2), ExpectedMessageThree);
 		Assert.assertEquals(actualMessages.get(3), ExpectedMessageFour);
+		
+		//Click Continue Button in success page
+		myaccountPage = accountSuccess.clickContinue();
+		//Edit your account information is display or not
+		Assert.assertTrue(myaccountPage.editYourAccountInformationIsDisplay());
 	 }
 	@Test(priority  = 2)
 	public static void amazonEmailVarification()
@@ -166,29 +197,48 @@ public class Register
 	public void registerWithAllFields()
 	{
 		
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Rana");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Datta");
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); //Email
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("7985941687");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("fxKVfJwlB49CPF67");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("fxKVfJwlB49CPF67");
-		driver.findElement(By.xpath("//label[normalize-space()='Yes']")).click();
-		driver.findElement(By.xpath("//input[@name='agree']")).click();
-		driver.findElement(By.xpath("//input[@value='Continue']")).click();	
+//		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+//		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
+//		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); //Email
+//		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+//		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+//		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
+//		driver.findElement(By.xpath("//label[normalize-space()='Yes']")).click();
+//		driver.findElement(By.xpath("//input[@name='agree']")).click();
+//		driver.findElement(By.xpath("//input[@value='Continue']")).click();	
+		registerPage.enterFristName(prop.getProperty("fristName"));
+		registerPage.enterLastName(prop.getProperty("lastName"));
+		registerPage.enterEmail(CommonUtils.randomEmailGenerate());
+		registerPage.enterTelephone(prop.getProperty("telephone"));
+		registerPage.enterPassword(prop.getProperty("password"));
+		registerPage.enterConfirmPassword(prop.getProperty("confirmPassword"));
+		registerPage.selectNewsletterAsYES();
+		registerPage.selectPrivacyPolicy();
+		accountSuccess = registerPage.clickContinueButton();		
 		
 		//ER-1
-		Assert.assertTrue(driver.findElement(By.linkText("Logout")).isDisplayed()); // check logout button
-		Assert.assertTrue(driver.findElement(By.xpath("//ul[@class='breadcrumb']//a[text()='Success']")).isDisplayed()); //check Success button
+		
+		Assert.assertTrue(accountSuccess.logoutIsDisplay()); //Assert.assertTrue(driver.findElement(By.linkText("Logout")).isDisplayed()); // check logout button
+		//Assert.assertTrue(driver.findElement(By.xpath("//ul[@class='breadcrumb']//a[text()='Success']")).isDisplayed()); //check Success button
+		Assert.assertTrue(accountSuccess.breacumSuccessIsDisplay());
 		String expectedHeading = "Your Account Has Been Created!";
-		Assert.assertEquals(driver.findElement(By.xpath("//h1[normalize-space()='Your Account Has Been Created!']")).getText(),expectedHeading); //Heading
+		//Assert.assertEquals(driver.findElement(By.xpath("//h1[normalize-space()='Your Account Has Been Created!']")).getText(),expectedHeading); //Heading
+		Assert.assertEquals(accountSuccess.getHeading(),expectedHeading);
+		
 		//ER-2
-		driver.findElement(By.xpath("//a[normalize-space()='Continue']")).click();
-		Assert.assertTrue(driver.findElement(By.xpath("//a[normalize-space()='Edit your account information']")).isDisplayed()); //Edit your account information --> link Display
+		//click Continue button in Account Success page
+		//driver.findElement(By.xpath("//a[normalize-space()='Continue']")).click();		
+		myaccountPage = accountSuccess.clickContinue();
+		//***** Edit your account information link present or not checking *****//
+		//Assert.assertTrue(driver.findElement(By.xpath("//a[normalize-space()='Edit your account information']")).isDisplayed()); //Edit your account information --> link Display
+		Assert.assertTrue(myaccountPage.editYourAccountInformationIsDisplay());
 	}
 	@Test(priority = 4)
 	public void proprtNotificationForMandatoryFields()
 	{
-		driver.findElement(By.xpath("//input[@value='Continue']")).click();
+		// *** Click Register Page Continue Button ****//
+		//driver.findElement(By.xpath("//input[@value='Continue']")).click();
+		registerPage.clickContinueButton();
 		
 		String expectedWarnningOfFirstName = "First Name must be between 1 and 32 characters!";
 		String expectedWarnningOfLastName = "Last Name must be between 1 and 32 characters!";
@@ -198,43 +248,70 @@ public class Register
 		//String expectedWarnningOfConfirmPassword = "";
 		String expectedWarnningOfPrivacyPolicy = "Warning: You must agree to the Privacy Policy!";
 		
-		Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'First Name must be between 1 and 32 characters!')]")).getText(), expectedWarnningOfFirstName);
-		Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'Last Name must be between 1 and 32 characters!')]")).getText(), expectedWarnningOfLastName);
-		Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'E-Mail Address does not appear to be valid!')]")).getText(), expectedWarnningOfEmail); 
-		Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'Telephone must be between 3 and 32 characters!')]")).getText(), expectedWarnningOfTeliphone);
+		// *** Check First Name Warning ****//
+		//Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'First Name must be between 1 and 32 characters!')]")).getText(), expectedWarnningOfFirstName);
+		Assert.assertEquals(registerPage.getFirstNameWarning(), expectedWarnningOfFirstName);
+		
+		//Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'Last Name must be between 1 and 32 characters!')]")).getText(), expectedWarnningOfLastName);	
+		Assert.assertEquals(registerPage.getLastNameWarning(), expectedWarnningOfLastName);
+		
+		//Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'E-Mail Address does not appear to be valid!')]")).getText(), expectedWarnningOfEmail); 
+		Assert.assertEquals(registerPage.getEmailWarning(), expectedWarnningOfEmail);
+		
+		//Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'Telephone must be between 3 and 32 characters!')]")).getText(), expectedWarnningOfTeliphone);
+		Assert.assertEquals(registerPage.getTelephoneWarning(),expectedWarnningOfTeliphone);
+		
 		Assert.assertEquals(driver.findElement(By.xpath("//div[contains(text(),'Password must be between 4 and 20 characters!')]")).getText(), expectedWarnningOfPassword);
-		Assert.assertEquals(driver.findElement(By.xpath("//div[@class='alert alert-danger alert-dismissible']")).getText(), expectedWarnningOfPrivacyPolicy);
+		Assert.assertEquals(registerPage.getPasswordWarning(),expectedWarnningOfPassword);
+		
+		//Assert.assertEquals(driver.findElement(By.xpath("//div[@class='alert alert-danger alert-dismissible']")).getText(), expectedWarnningOfPrivacyPolicy);
+		Assert.assertEquals(registerPage.getprivacyPolicyWarning() ,expectedWarnningOfPrivacyPolicy);
 		
 	}
 	@Test(priority = 5)
 	public void registerWithNewsletterFieldYes()
 	{	
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Parag");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Saxena");
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate());
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("8791256427");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("vUK92K@ZEP8PQa");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("vUK92K@ZEP8PQa");
-		driver.findElement(By.xpath("//label[normalize-space()='Yes']")).click();
-		driver.findElement(By.xpath("//input[@name='agree']")).click();
-		driver.findElement(By.xpath("//input[@value='Continue']")).click();
+//		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+//		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
+//		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate());
+//		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+//		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+//		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
+//		driver.findElement(By.xpath("//label[normalize-space()='Yes']")).click();
+//		driver.findElement(By.xpath("//input[@name='agree']")).click();
+//		driver.findElement(By.xpath("//input[@value='Continue']")).click();
 		
-		//Assert.assertTrue(driver.findElement(By.xpath("//a[normalize-space()='Success']")).isDisplayed());
-		driver.findElement(By.xpath("//a[normalize-space()='Continue']")).click();
+		registerPage.enterFristName(prop.getProperty("fristName"));
+		registerPage.enterLastName(prop.getProperty("lastName"));
+		registerPage.enterEmail(CommonUtils.randomEmailGenerate());
+		registerPage.enterTelephone(prop.getProperty("telephone"));
+		registerPage.enterPassword(prop.getProperty("password"));
+		registerPage.enterConfirmPassword(prop.getProperty("confirmPassword"));
+		registerPage.selectNewsletterAsYES();
+		registerPage.selectPrivacyPolicy();
+		accountSuccess = registerPage.clickContinueButton();
 		
-		driver.findElement(By.xpath("//a[normalize-space()='Subscribe / unsubscribe to newsletter']")).click();
-		//System.out.println(driver.findElement(By.xpath("//input[@name=\"newsletter\"][@value=\"1\"]")).isSelected());
-		Assert.assertTrue(driver.findElement(By.xpath("//input[@name=\"newsletter\"][@value=\"1\"]")).isSelected());
+		// Click Account Success Page Continue Button
+		//driver.findElement(By.xpath("//a[normalize-space()='Continue']")).click();
+		myaccountPage = accountSuccess.clickContinue();
+		
+		//Click My Account page Newsletter link
+		//driver.findElement(By.xpath("//a[normalize-space()='Subscribe / unsubscribe to newsletter']")).click();
+		myaccountPage.clickNewsletterLink();
+		// check Subscribe as YES in Newsletter Subscription page 
+		//Assert.assertTrue(driver.findElement(By.xpath("//input[@name=\"newsletter\"][@value=\"1\"]")).isSelected());
+		
+		Assert.assertTrue(newsletterSubscription.IsNewsletterSubscriptionYES());
 	}
 	@Test(priority = 6)
 	public void registerWithNewsletterFieldYes2()
 	{	
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Parag");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Saxena");
+		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate());
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("8791256427");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("vUK92K@ZEP8PQa");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("vUK92K@ZEP8PQa");
+		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		driver.findElement(By.xpath("//label[normalize-space()='No']")).click(); // Newsletter No
 		driver.findElement(By.xpath("//input[@name='agree']")).click();
 		driver.findElement(By.xpath("//input[@value='Continue']")).click();
@@ -252,14 +329,14 @@ public class Register
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.get("https://tutorialsninja.com/demo");
+		driver.get(prop.getProperty("AppURL"));
 		driver.findElement(By.xpath("//span[normalize-space()='My Account']")).click();
 		driver.findElement(By.xpath("//a[normalize-space()='Login']")).click();
 		
 		driver.findElement(By.xpath("//a[normalize-space()='Continue']")).click();
 		Assert.assertTrue(driver.findElement(By.xpath("//ul[@class='breadcrumb']//a[normalize-space()='Register']")).isDisplayed());
 		
-		driver.navigate().to("https://tutorialsninja.com/demo");
+		driver.navigate().to(prop.getProperty("AppURL"));
 		driver.findElement(By.xpath("//span[normalize-space()='My Account']")).click();
 		driver.findElement(By.xpath("//a[normalize-space()='Login']")).click();
 		
@@ -269,10 +346,10 @@ public class Register
 	@Test(priority = 8)
 	public void tryRegisterWithDifferentPassword()
 	{	
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Parag");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Saxena");
+		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate());
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("8791256427");
+		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
 		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("12345");
 		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("P8PQa");
 		driver.findElement(By.xpath("//label[normalize-space()='No']")).click(); // Newsletter No
@@ -286,12 +363,12 @@ public class Register
 	@Test(priority = 9)
 	public void RegisterWithExistingEmail()
 	{		
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Parag");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Saxena");
+		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys("nirupam.majumdar@aot.edu.in");
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("8791256427");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("P8PQa");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("P8PQa");
+		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		driver.findElement(By.xpath("//label[normalize-space()='No']")).click(); // Newsletter No
 		driver.findElement(By.xpath("//input[@name='agree']")).click();
 		driver.findElement(By.xpath("//input[@value='Continue']")).click();
@@ -303,18 +380,18 @@ public class Register
 	@Test(priority =10)
 	public void tryRegisterWithWrongFormatingEmail() throws IOException, InterruptedException 
 	{
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Parag");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Saxena");
+		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("8791256427");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("P8PQa");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("P8PQa");
+		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		driver.findElement(By.xpath("//label[normalize-space()='No']")).click(); // Newsletter No
 		driver.findElement(By.xpath("//input[@name='agree']")).click();
 		driver.findElement(By.xpath("//input[@value='Continue']")).click();
 		
 		//send "nirupam.majumdar"
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys("nirupam.majumdar");
+		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(prop.getProperty("invalidEmailOne"));
 		try {
 			String expecteddWarringMessageOne= "Please include an '@' in the email address. 'nirupam.majumdar' is missing an '@'.";
 			String actualdWarringMessageOne = driver.findElement(By.xpath("//input[@id='input-email']")).getAttribute("validationMessage");
@@ -330,7 +407,7 @@ public class Register
 		
 		// send "nmajumdar@"
 		driver.findElement(By.xpath("//input[@id='input-email']")).clear();
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys("nmajumdar@");
+		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(prop.getProperty("invalidEmailTwo"));
 		String expecteddWarringMessageTwo= "E-Mail Address does not appear to be valid!";
 		String actualdWarringMessageTwo = driver.findElement(By.xpath("//div[contains(text(),'E-Mail Address does not appear to be valid!')]")).getText();
 		Assert.assertEquals(expecteddWarringMessageTwo, actualdWarringMessageTwo);
@@ -338,7 +415,7 @@ public class Register
 		Thread.sleep(4000);
 		// send "nmajumdar@gmail"
 		driver.findElement(By.xpath("//input[@id='input-email']")).clear();
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys("nmajumdar@gmail");
+		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(prop.getProperty("invalidEmailThree"));
 		String expecteddWarringMessageThree= "E-Mail Address does not appear to be valid!";
 		String actualdWarringMessageThree = driver.findElement(By.xpath("//div[contains(text(),'E-Mail Address does not appear to be valid!')]")).getText();
 		Assert.assertEquals(expecteddWarringMessageThree, actualdWarringMessageThree);
@@ -346,7 +423,7 @@ public class Register
 		Thread.sleep(4000);
 		// send "nmajumdar@gmail."
 		driver.findElement(By.xpath("//input[@id='input-email']")).clear();
-		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys("nmajumdar@gmail.");
+		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(prop.getProperty("invalidEmailFour"));
 		try {			
 			String expecteddWarringMessageFour= "'.' is used at a wrong position in 'gmail.'.";
 			String actualdWarringMessageFour = driver.findElement(By.xpath("//input[@id='input-email']")).getAttribute("validationMessage");
@@ -440,12 +517,12 @@ public class Register
 	}
 	
 	@Test(priority = 15)
-	public void ResgisterUserStoreInDB()
+	public void ResgisterUserStoreInDB() throws InterruptedException, IOException
 	{
 		String url = "jdbc:mysql://localhost:3307/opencart";
 	    String username = "root";
 	    String password = "";
-	    
+	    prop = CommonUtils.loadProperties();  // load properties file
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -454,22 +531,22 @@ public class Register
 		driver.findElement(By.xpath("//span[normalize-space()='My Account']")).click();
 		driver.findElement(By.xpath("//a[normalize-space()='Register']")).click();
 		
-		String fristInputName = "Nirupam"; 
+		String fristInputName = prop.getProperty("fristName");
 		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(fristInputName);
 		
-		String lastInputName = "Majumdar"; 
+		String lastInputName = prop.getProperty("lastName");
 		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(lastInputName);
 		
 		String inputEmail = "wb.nirupam1998@gmail.com"; 
 		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(inputEmail);
 		
-		String inputPassword = "wb.nirupam1998@gmail.com"; 
+		String inputPassword = prop.getProperty("password"); 
 		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(inputPassword);
 		
 		Actions action = new Actions(driver);
 		action.sendKeys(Keys.TAB).sendKeys(Keys.SPACE).build().perform();
 		action.sendKeys(Keys.TAB).sendKeys(Keys.TAB).sendKeys(Keys.SPACE).sendKeys(Keys.TAB).sendKeys(Keys.ENTER).build().perform();
-		
+		Thread.sleep(10000);
 		try {
 
 	            Connection con = DriverManager.getConnection(url, username, password);
@@ -525,10 +602,10 @@ public class Register
 	@Test(priority = 17, dataProvider = "passwords")
 	public void registerAccountCheckPasswordComplexityStander(String password)
 	{	 
-		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Nirupam");
-		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Majumdar");
+		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
-		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("795429746");
+		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
 		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(password);
 		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(password);
 		 driver.findElement(By.xpath("//input[@name='agree']")).click();
@@ -803,16 +880,16 @@ public class Register
 	@Test(priority = 19)
 	public void RegisterWithLeadingTelling() 
 	{		
-		 String enterFirstname = "     Nirupam    ";
-		 String enterLastname = "    Majumdar   ";
-		 String enterTelephone = "   795429746   ";
+		 String enterFirstname = "     "+prop.getProperty("fristName")+"    ";
+		 String enterLastname = "    "+ prop.getProperty("lastName")+"   ";
+		 String enterTelephone = "   " +prop.getProperty("telephone")+"   ";
 		 String enterEmail = "   "+ CommonUtils.randomEmailGenerate() + "   ";
 		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(enterFirstname);
 		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(enterLastname);
 		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(enterEmail); // Email
 		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(enterTelephone);
-		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("1897345976");
-		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("1897345976");
+		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		 driver.findElement(By.xpath("//input[@name='agree']")).click();
 		 driver.findElement(By.xpath("//input[@value='Continue']")).click();
 		 
@@ -848,12 +925,12 @@ public class Register
 	{
 		// WebElement privacyCheckBox =
 		// driver.findElement(By.xpath("//input[@name='agree']"));
-		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Nirupam");
-		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Majumdar");
+		driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
-		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("795429746");
-		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("1587eoRT$#op");
-		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("1587eoRT$#op");
+		driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+		driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		driver.findElement(By.xpath("//input[@value='Continue']")).click();
 
 		String ExpectedWarningMessage = "Warning: You must agree to the Privacy Policy!";
@@ -948,10 +1025,10 @@ public class Register
 	@Test(priority = 24)
 	public void tryToRegisterWithDifferentPassword()
 	{		 
-		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Nirupam");
-		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Majumdar");
+		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
-		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("795429746");
+		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
 		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("1897345976");
 		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("12345"); // Provide different Password
 		 driver.findElement(By.xpath("//input[@name='agree']")).click();
@@ -966,7 +1043,7 @@ public class Register
 	{
 		
 		 //Check URL
-		 String expectedURL = "https://tutorialsninja.com/demo/index.php?route=account/register";
+		 String expectedURL = prop.getProperty("RegisterURL");
 		 Assert.assertEquals(driver.getCurrentUrl(),expectedURL);
 		 // Check Title
 		 String expectedTitle = "Register Account";
@@ -981,12 +1058,12 @@ public class Register
 	@Test(priority = 27)
 	public void registerWithDifferentEnvironment()
 	{
-		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys("Nirupam");
-		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys("Majumdar");
+		 driver.findElement(By.xpath("//input[@id='input-firstname']")).sendKeys(prop.getProperty("fristName"));
+		 driver.findElement(By.xpath("//input[@id='input-lastname']")).sendKeys(prop.getProperty("lastName"));
 		 driver.findElement(By.xpath("//input[@id='input-email']")).sendKeys(CommonUtils.randomEmailGenerate()); // Email
-		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys("795429746");
-		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys("12345");
-		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys("12345");
+		 driver.findElement(By.xpath("//input[@id='input-telephone']")).sendKeys(prop.getProperty("telephone"));
+		 driver.findElement(By.xpath("//input[@id='input-password']")).sendKeys(prop.getProperty("password"));
+		 driver.findElement(By.xpath("//input[@id='input-confirm']")).sendKeys(prop.getProperty("confirmPassword"));
 		 driver.findElement(By.xpath("//input[@name='agree']")).click();
 		 driver.findElement(By.xpath("//input[@value='Continue']")).click();
 		 

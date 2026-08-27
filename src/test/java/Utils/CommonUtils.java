@@ -1,5 +1,6 @@
 package Utils;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Date;
@@ -24,6 +25,7 @@ import jakarta.mail.internet.MimeMultipart;
 
 public class CommonUtils 
 {
+	private static Properties prop;
 	// Configuration
     private static final String GMAIL_USER = "majumdarnirupam1998@gmail.com";
     private static final String GMAIL_APP_PASSWORD = "kipf iseb skjm cipu"; // Google App Password
@@ -125,4 +127,22 @@ public class CommonUtils
 
         return null;
     }
+	
+	// Load config.properties file
+	public static Properties loadProperties() throws IOException {
+    	prop = new Properties();
+        try {
+        	FileInputStream fis =
+	                new FileInputStream("src/test/resources/config.properties");
+
+	        prop.load(fis);
+	        fis.close();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+       return  prop;        
+    }
+
 }
