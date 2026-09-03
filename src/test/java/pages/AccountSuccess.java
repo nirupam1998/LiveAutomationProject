@@ -5,15 +5,17 @@ import java.util.List;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-public class AccountSuccess 
+import pages.root.RootPage;
+
+public class AccountSuccess extends RootPage
 {
-	WebDriver driver;
+	//WebDriver driver;
 
 	public AccountSuccess(WebDriver driver) {
-		this.driver = driver;
-		PageFactory.initElements(driver, this);
+		super(driver);
+//		this.driver = driver;
+//		PageFactory.initElements(driver, this);
 	}
 
 	@FindBy(xpath = "//a[@class='list-group-item'][normalize-space()='Logout']")
@@ -51,6 +53,7 @@ public class AccountSuccess
 	public MyAccountPage clickContinue()
 	{
 		continueButton.click();
-		return new MyAccountPage(driver);
+		//return new MyAccountPage(driver);
+		return new MyAccountPage(getDriver());
 	}
 }

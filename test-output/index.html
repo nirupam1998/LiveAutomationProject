@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite, 1 failed test</span>
+      <span class="top-banner-font-1">1 suite, 4 failed tests</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -50,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\nirup\AppData\Local\Temp\testng-eclipse--591012285\testng-customsuite.xml</span>
+                    <span>C:\Users\nirup\AppData\Local\Temp\testng-eclipse-1155653828\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -92,7 +92,7 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">1 method, 1 failed,   </span>
+                    <span class="method-stats">4 methods, 4 failed,   </span>
                   </li>
                   <li>
                     <span class="method-list-title failed">Failed methods</span>
@@ -103,7 +103,22 @@
                     <div class="method-list-content failed suite-Default_suite">
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Default_suite" title="tests.Register" class="method navigator-link" hash-for-method="registerWithNewsletterFieldYes">registerWithNewsletterFieldYes</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Default_suite" title="tests.Register" class="method navigator-link" hash-for-method="registerAccountCheckPasswordComplexityStander(AB1245)">registerAccountCheckPasswordComplexityStander(AB1245)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Default_suite" title="tests.Register" class="method navigator-link" hash-for-method="registerAccountCheckPasswordComplexityStander(123xyz)">registerAccountCheckPasswordComplexityStander(123xyz)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Default_suite" title="tests.Register" class="method navigator-link" hash-for-method="registerAccountCheckPasswordComplexityStander(12345)">registerAccountCheckPasswordComplexityStander(12345)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Default_suite" title="tests.Register" class="method navigator-link" hash-for-method="registerAccountCheckPasswordComplexityStander(abcdefg)">registerAccountCheckPasswordComplexityStander(abcdefg)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content failed suite-Default_suite -->
@@ -126,11 +141,158 @@
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="registerWithNewsletterFieldYes">
-                  </a> <!-- registerWithNewsletterFieldYes -->
-                  <span class="method-name">registerWithNewsletterFieldYes</span>
-                  <div class="stack-trace">java.lang.NullPointerException: Cannot invoke &quot;pages.NewsletterSubscription.IsNewsletterSubscriptionYES()&quot; because &quot;this.newsletterSubscription&quot; is null
-	at tests.Register.registerWithNewsletterFieldYes(Register.java:304)
+                  <a name="registerAccountCheckPasswordComplexityStander(AB1245)">
+                  </a> <!-- registerAccountCheckPasswordComplexityStander(AB1245) -->
+                  <span class="method-name">registerAccountCheckPasswordComplexityStander</span>
+                  <span class="parameters">(AB1245)</span>
+                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@id=&apos;input-password&apos;]/following-sibling::div, but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@id=&apos;input-password&apos;]/following-sibling::div&quot;}.
+(tried for 5 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 152.0.7977.65, chrome: {chromedriverVersion: 152.0.7977.75 (4999cc1efed3..., userDataDir: C:\Users\nirup\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57873}, goog:processID: 27172, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57873/devtoo..., se:cdpVersion: 152.0.7977.65, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: bd394f4016f1d0b7651e86a710c10ead
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at tests.Register.registerAccountCheckPasswordComplexityStander(Register.java:693)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="registerAccountCheckPasswordComplexityStander(123xyz)">
+                  </a> <!-- registerAccountCheckPasswordComplexityStander(123xyz) -->
+                  <span class="method-name">registerAccountCheckPasswordComplexityStander</span>
+                  <span class="parameters">(123xyz)</span>
+                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@id=&apos;input-password&apos;]/following-sibling::div, but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@id=&apos;input-password&apos;]/following-sibling::div&quot;}.
+(tried for 5 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 152.0.7977.65, chrome: {chromedriverVersion: 152.0.7977.75 (4999cc1efed3..., userDataDir: C:\Users\nirup\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62188}, goog:processID: 12092, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62188/devtoo..., se:cdpVersion: 152.0.7977.65, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 524b27c4accb01e20ff3625b25f520ba
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at tests.Register.registerAccountCheckPasswordComplexityStander(Register.java:693)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="registerAccountCheckPasswordComplexityStander(12345)">
+                  </a> <!-- registerAccountCheckPasswordComplexityStander(12345) -->
+                  <span class="method-name">registerAccountCheckPasswordComplexityStander</span>
+                  <span class="parameters">(12345)</span>
+                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@id=&apos;input-password&apos;]/following-sibling::div, but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@id=&apos;input-password&apos;]/following-sibling::div&quot;}.
+(tried for 5 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 152.0.7977.65, chrome: {chromedriverVersion: 152.0.7977.75 (4999cc1efed3..., userDataDir: C:\Users\nirup\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55354}, goog:processID: 26016, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55354/devtoo..., se:cdpVersion: 152.0.7977.65, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 54107f2ede48453bf30e92adf5a17730
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at tests.Register.registerAccountCheckPasswordComplexityStander(Register.java:693)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="registerAccountCheckPasswordComplexityStander(abcdefg)">
+                  </a> <!-- registerAccountCheckPasswordComplexityStander(abcdefg) -->
+                  <span class="method-name">registerAccountCheckPasswordComplexityStander</span>
+                  <span class="parameters">(abcdefg)</span>
+                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@id=&apos;input-password&apos;]/following-sibling::div, but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@id=&apos;input-password&apos;]/following-sibling::div&quot;}.
+(tried for 5 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 152.0.7977.65, chrome: {chromedriverVersion: 152.0.7977.75 (4999cc1efed3..., userDataDir: C:\Users\nirup\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56897}, goog:processID: 13420, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56897/devtoo..., se:cdpVersion: 152.0.7977.65, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 2a24d605baec970a944daef727c7113d
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at tests.Register.registerAccountCheckPasswordComplexityStander(Register.java:693)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
@@ -166,7 +328,7 @@
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\nirup\AppData\Local\Temp\testng-eclipse--591012285\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\nirup\AppData\Local\Temp\testng-eclipse-1155653828\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -177,7 +339,7 @@
     &lt;classes&gt;
       &lt;class name=&quot;tests.Register&quot;&gt;
         &lt;methods&gt;
-          &lt;include name=&quot;registerWithNewsletterFieldYes&quot;/&gt;
+          &lt;include name=&quot;registerAccountCheckPasswordComplexityStander&quot;/&gt;
         &lt;/methods&gt;
       &lt;/class&gt; &lt;!-- tests.Register --&gt;
     &lt;/classes&gt;
@@ -219,16 +381,28 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(1);
+data.addRows(4);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'registerWithNewsletterFieldYes')
+data.setCell(0, 1, 'registerAccountCheckPasswordComplexityStander')
 data.setCell(0, 2, 'tests.Register')
-data.setCell(0, 3, 2282);
+data.setCell(0, 3, 17814);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'registerAccountCheckPasswordComplexityStander')
+data.setCell(1, 2, 'tests.Register')
+data.setCell(1, 3, 12769);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'registerAccountCheckPasswordComplexityStander')
+data.setCell(2, 2, 'tests.Register')
+data.setCell(2, 3, 11570);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'registerAccountCheckPasswordComplexityStander')
+data.setCell(3, 2, 'tests.Register')
+data.setCell(3, 3, 10345);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 2 seconds</span>
+              <span class="suite-total-time">Total running time: 52 seconds</span>
               <div id="times-div-Default_suite">
               </div> <!-- times-div-Default_suite -->
             </div> <!-- times-div -->
@@ -249,53 +423,53 @@ return data;
             <div class="ignored-class-div">
               <span class="ignored-class-name">tests.Register</span>
               <div class="ignored-methods-div">
-                <span class="ignored-method-name">tryRegisterWithWrongFormatingEmail</span>
-                <br/>
                 <span class="ignored-method-name">proprtNotificationForMandatoryFields</span>
                 <br/>
                 <span class="ignored-method-name">ResgisterUserStoreInDB</span>
                 <br/>
-                <span class="ignored-method-name">registerAccountCheckPasswordComplexityStander</span>
-                <br/>
-                <span class="ignored-method-name">amazonEmailVarification</span>
-                <br/>
-                <span class="ignored-method-name">RF_FieldHightWidthCheck</span>
-                <br/>
                 <span class="ignored-method-name">registerMandatoryFieldsOnlySpace</span>
                 <br/>
-                <span class="ignored-method-name">placeholderCheck</span>
+                <span class="ignored-method-name">tryRegisterWithWrongFormatingEmail</span>
                 <br/>
-                <span class="ignored-method-name">verifyMandatoryFieldsSymbolAndColorInRegisterAccountPage</span>
+                <span class="ignored-method-name">registerWithNewsletterFieldYes</span>
                 <br/>
                 <span class="ignored-method-name">registerWithDifferentEnvironment</span>
                 <br/>
-                <span class="ignored-method-name">verifyRegisteringWithMandatoryFields</span>
-                <br/>
-                <span class="ignored-method-name">privacyCheckBoxNotSelectedByDefault2</span>
-                <br/>
-                <span class="ignored-method-name">MisliniousCheckInRegisterAccountPage</span>
-                <br/>
-                <span class="ignored-method-name">privacyCheckBoxNotSelectedByDefault</span>
-                <br/>
-                <span class="ignored-method-name">registerWithAllFields</span>
-                <br/>
-                <span class="ignored-method-name">RegisterWithLeadingTelling</span>
+                <span class="ignored-method-name">verifyMandatoryFieldsSymbolAndColorInRegisterAccountPage</span>
                 <br/>
                 <span class="ignored-method-name">tryRegisterWithDifferentPassword</span>
                 <br/>
-                <span class="ignored-method-name">registerWithNewsletterFieldYes2</span>
+                <span class="ignored-method-name">registerWithAllFields</span>
                 <br/>
                 <span class="ignored-method-name">clickLinksOnRegisterPage</span>
                 <br/>
-                <span class="ignored-method-name">checkPriorityHiddenMode</span>
+                <span class="ignored-method-name">privacyCheckBoxNotSelectedByDefault2</span>
                 <br/>
-                <span class="ignored-method-name">tryToRegisterWithDifferentPassword</span>
+                <span class="ignored-method-name">registerWithNewsletterFieldYes2</span>
                 <br/>
                 <span class="ignored-method-name">RegisterWithExistingEmail</span>
+                <br/>
+                <span class="ignored-method-name">MisliniousCheckInRegisterAccountPage</span>
+                <br/>
+                <span class="ignored-method-name">RegisterWithLeadingTelling</span>
+                <br/>
+                <span class="ignored-method-name">verifyRegisteringWithMandatoryFields</span>
                 <br/>
                 <span class="ignored-method-name">differentWaysOfNavigateRegisterAccountPage</span>
                 <br/>
                 <span class="ignored-method-name">registerByKeboradKeys</span>
+                <br/>
+                <span class="ignored-method-name">checkPriorityHiddenMode</span>
+                <br/>
+                <span class="ignored-method-name">RF_FieldHightWidthCheck</span>
+                <br/>
+                <span class="ignored-method-name">placeholderCheck</span>
+                <br/>
+                <span class="ignored-method-name">privacyCheckBoxNotSelectedByDefault</span>
+                <br/>
+                <span class="ignored-method-name">amazonEmailVarification</span>
+                <br/>
+                <span class="ignored-method-name">tryToRegisterWithDifferentPassword</span>
                 <br/>
               </div> <!-- ignored-methods-div -->
             </div> <!-- ignored-class-div -->
@@ -309,19 +483,45 @@ return data;
             <div class="chronological-class">
               <div class="chronological-class-name">tests.Register</div> <!-- chronological-class-name -->
               <div class="configuration-method before">
-                <span class="method-name">setUp(public void tests.Register.registerWithNewsletterFieldYes())</span>
+                <span class="method-name">setUp(public void tests.Register.registerAccountCheckPasswordComplexityStander(java.lang.String))</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
-                <span class="method-name">registerWithNewsletterFieldYes</span>
-                <span class="method-start">4155 ms</span>
+                <span class="method-name">registerAccountCheckPasswordComplexityStander(12345)</span>
+                <span class="method-start">9119 ms</span>
               </div> <!-- test-method -->
-              <div class="configuration-method after">
-                <span class="method-name">tearDown</span>
-                <span class="method-start">6437 ms</span>
-              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void tests.Register.registerAccountCheckPasswordComplexityStander(java.lang.String))</span>
+                <span class="method-start">26939 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">registerAccountCheckPasswordComplexityStander(abcdefg)</span>
+                <span class="method-start">31018 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void tests.Register.registerAccountCheckPasswordComplexityStander(java.lang.String))</span>
+                <span class="method-start">43789 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">registerAccountCheckPasswordComplexityStander(123xyz)</span>
+                <span class="method-start">58174 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void tests.Register.registerAccountCheckPasswordComplexityStander(java.lang.String))</span>
+                <span class="method-start">69745 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">registerAccountCheckPasswordComplexityStander(AB1245)</span>
+                <span class="method-start">77109 ms</span>
+              </div> <!-- test-method -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
       </div> <!-- main-panel-root -->

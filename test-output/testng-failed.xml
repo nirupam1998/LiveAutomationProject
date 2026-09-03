@@ -5,9 +5,8 @@
     <classes>
       <class name="tests.Register">
         <methods>
-          <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="registerWithNewsletterFieldYes"/>
+          <include name="registerAccountCheckPasswordComplexityStander" invocation-numbers="0 1 2 3"/>
         </methods>
       </class> <!-- tests.Register -->
     </classes>
