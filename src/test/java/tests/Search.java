@@ -33,4 +33,12 @@ public class Search extends Base {
 		Assert.assertTrue(searchPage.didWeNavigateToSearchPage());
 		Assert.assertTrue(searchPage.existingProductIsDisplay());
 	}
+	@Test(priority=2)
+	public void verifySearchingWithNonExistingProductName() {
+		headerOptions.setSearchBoxFieldValue(prop.getProperty("NonExistingProduct"));
+		searchPage = headerOptions.clickSearchButton();
+		Assert.assertTrue(searchPage.didWeNavigateToSearchPage());
+		Assert.assertEquals(searchPage.noProductMatchMessage(), "There is no product that matches the search criteria.");
+	}
+	
 }
