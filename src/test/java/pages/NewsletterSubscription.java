@@ -21,10 +21,10 @@ public class NewsletterSubscription extends RootPage {
 	
 	public boolean IsNewsletterSubscriptionYES()
 	{
-		return newsletterSubscriptionYES.isSelected();
+		return elementsUtilities.elementIsSelected(newsletterSubscriptionYES);  //return newsletterSubscriptionYES.isSelected();
 	}
 	public boolean IsNewsletterSubscriptionNO()
 	{
-		return newsletterSubscriptionNO.isSelected();
+		return elementsUtilities.elementIsSelected(newsletterSubscriptionNO);  //return newsletterSubscriptionNO.isSelected();
 	}
 }

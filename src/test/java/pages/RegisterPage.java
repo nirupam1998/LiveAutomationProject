@@ -1,5 +1,6 @@
 package pages;
 
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -27,13 +28,14 @@ public class RegisterPage extends RootPage
 	@FindBy(xpath="//label[normalize-space()='Yes']") private WebElement newsletterYES;
 	@FindBy(xpath="//label[normalize-space()='No']") private WebElement newsletterNo;
 	@FindBy(xpath = "//ul[@class='breadcrumb']//a[normalize-space()='Register']") WebElement registerBreadcum;
+	@FindBy(xpath="//a[normalize-space()='login page']") private WebElement loginPageLink;
 	//***   Warning Message ***//
 	@FindBy(xpath = "//div[contains(text(),'First Name must be between 1 and 32 characters!')]") private WebElement fristNameWarning;
 	@FindBy(xpath = "//div[contains(text(),'Last Name must be between 1 and 32 characters!')]") private WebElement lastNameWarning;
 	@FindBy(xpath = "//div[contains(text(),'E-Mail Address does not appear to be valid!')]") private WebElement emailWarning;
 	@FindBy(xpath = "//div[contains(text(),'Telephone must be between 3 and 32 characters!')]") private WebElement telePhoneWarning;
 	@FindBy(xpath= "//div[contains(text(),'Password must be between 4 and 20 characters!')]") private WebElement passwordWarning;
-	@FindBy(xpath="//div[@class='alert alert-danger alert-dismissible']") private WebElement pageLvevelWarning;
+	
 	@FindBy(xpath = "//div[text() = 'Password confirmation does not match password!']") private WebElement confirmPasswordWarning;
 	
 	// **  level of Input Field ***//
@@ -49,6 +51,34 @@ public class RegisterPage extends RootPage
 	private WebElement passwordFieldLevelElement;
 	@FindBy(xpath = "//label[normalize-space()='Password Confirm']")
 	private WebElement confirmPasswordFieldLevelElement;
+	@FindBy(xpath = "//h1[normalize-space()='Register Account']")
+	private WebElement heading;
+	@FindBy(xpath = "//ul[@class='breadcrumb']//a[normalize-space()='Register']")
+	private WebElement breadcrumb;
+	
+	public AccountLogin clickLoginPageLink() {
+		elementsUtilities.clickElement(loginPageLink);
+		return new AccountLogin(driver);
+	}
+	public String getBreadcrumb()
+	{
+		//return breadcrumb.getText();
+		return elementsUtilities.getElementText(breadcrumb);
+	}
+	
+	public String getHeading() {
+		//return heading.getText();
+		return elementsUtilities.getElementText(heading);
+	}
+	public String getPassswordDOMAttribute(String property) {
+		//return passwordField.getDomAttribute(property);
+		return elementsUtilities.getElementDomAttribute(passwordField, property);
+	}
+
+	public String getConfirmPassswordDOMAttribute(String property) {
+		//return confirmPasswordFileld.getDomAttribute(property);
+		return elementsUtilities.getElementDomAttribute(confirmPasswordFileld,property);
+	}
 	// **  level of Input Field function ***//
 	public WebElement getFristNameFieldLevelElement() {
 		return fristNameFieldLevelElement;
@@ -68,100 +98,163 @@ public class RegisterPage extends RootPage
 	public WebElement getConfirmPasswordFieldLevelElement() {
 		return confirmPasswordFieldLevelElement;
 	}
-	//======================================//
+	//================ Warning Message ======================//
 	public String getConfirmPasswordWarning()
 	{
-		return confirmPasswordWarning.getText();
+		//return confirmPasswordWarning.getText();
+		return elementsUtilities.getElementText(confirmPasswordWarning);
 	}
 	public String getFirstNameWarning() {
-		return fristNameWarning.getText();
+		//return fristNameWarning.getText();
+		return elementsUtilities.getElementText(fristNameWarning);
 	}
 
 	public String getLastNameWarning() {
-		return lastNameWarning.getText();
+		//return lastNameWarning.getText();
+		return elementsUtilities.getElementText(lastNameWarning);
 	}
 
 	public String getEmailWarning() {
-		return emailWarning.getText();
+		//return emailWarning.getText();
+		return elementsUtilities.getElementText(emailWarning);
 	}
 	public String getTelephoneWarning() {
-		return telePhoneWarning.getText();
+		//return telePhoneWarning.getText();
+		return elementsUtilities.getElementText(telePhoneWarning);
 	}
 	public String getPasswordWarning() {
-		return passwordWarning.getText();
+		//return passwordWarning.getText();
+		return elementsUtilities.getElementText(passwordWarning);
 	}
-	public String getPageLevelWarning() {
-		return pageLvevelWarning.getText();
-	}
+	
 	public String getEmailValidationMessage() {
-		return emailField.getAttribute("validationMessage");
+		//return emailField.getAttribute("validationMessage");
+		return elementsUtilities.getElementText(emailField);
 	}
 	
 	/* ========== Placeholder methods ================ */
 	
 	public String getFirstNamePlaceholder() {
-		return fristname.getDomAttribute("placeholder");
+		//return fristname.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(fristname,"placeholder");
 	}
 	public String getLastNamePlaceholder() {
-		return lastname.getDomAttribute("placeholder");
+		//return lastname.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(lastname,"placeholder");
 	}
 	public String getEmailPlaceholder() {
-		return emailField.getDomAttribute("placeholder");
+		//return emailField.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(emailField,"placeholder");
 	}
 	public String getPasswordPlaceholder() {
-		return passwordField.getDomAttribute("placeholder");
+		//return passwordField.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(passwordField,"placeholder");
 	}
 	public String getConfirmPasswordPlaceholder() {
-		return confirmPasswordFileld.getDomAttribute("placeholder");
+		//return confirmPasswordFileld.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(confirmPasswordFileld,"placeholder");
 	}
 	public String getTelephonePlaceholder() {
-		return telephoneField.getDomAttribute("placeholder");
+		//return telephoneField.getDomAttribute("placeholder");
+		return elementsUtilities.getElementDomAttribute(telephoneField,"placeholder");
 	}
-	//===========================================//
-	public void clearEmailField()
-	{
-		emailField.clear();
+	//================Clear Field ===========================//
+	public void clearEmailField() {
+		//emailField.clear();
+		elementsUtilities.clearTextFroElement(emailField);
 	}
+	public void clearFirstname() {
+		//fristname.clear();
+		elementsUtilities.clearTextFroElement(fristname);
+	}
+	public void clearLastname() {
+		elementsUtilities.clearTextFroElement(lastname);  //lastname.clear();
+	}
+	public void clearTelephone() {
+		elementsUtilities.clearTextFroElement(telephoneField);  //telephoneField.clear();
+	}
+	//=========
 	public boolean didWeNavigateToRegisterPage()
 	{
-		return registerBreadcum.isDisplayed();
+		//return registerBreadcum.isDisplayed();
+		return elementsUtilities.elelemtIsDisplayed(registerBreadcum);
 	}
 	public void selectPrivacyPolicy() {
-		privacyPolicyField.click();
+		//privacyPolicyField.click();
+		elementsUtilities.clickElement(privacyPolicyField);
+	}
+	public boolean PrivacyPolicyIsSelected() {
+		//return privacyPolicyField.isSelected();
+		return elementsUtilities.elementIsSelected(privacyPolicyField);
 	}
 	public AccountSuccess clickContinueButton() {
-		continueButton.click();
+		elementsUtilities.clickElement(continueButton);  //continueButton.click();
 		//return new AccountSuccess(driver);
 		return new AccountSuccess(getDriver());
 	}
 	public void enterPassword(String password) {
-		passwordField.sendKeys(password);
+		//passwordField.sendKeys(password);
+		elementsUtilities.sendElementKeys(passwordField, password);
 	}
 	public void enterConfirmPassword(String confirmPassword) {
-		confirmPasswordFileld.sendKeys(confirmPassword);
+		elementsUtilities.sendElementKeys(confirmPasswordFileld, confirmPassword); //confirmPasswordFileld.sendKeys(confirmPassword);
 	}
 	
 	public void enterFristName(String fname) {
-		fristname.sendKeys(fname);
+		//fristname.sendKeys(fname);
+		elementsUtilities.sendElementKeys(fristname, fname);
 	}
 
 	public void enterLastName(String lname) {
-		lastname.sendKeys(lname);
+		//lastname.sendKeys(lname);
+		elementsUtilities.sendElementKeys(lastname,lname);
 	}
 
 	public void enterEmail(String email) {
-		emailField.sendKeys(email);
+		elementsUtilities.sendElementKeys(emailField,email);  //emailField.sendKeys(email);
 	}
 
 	public void enterTelephone(String telephone) {
-		telephoneField.sendKeys(telephone);
+		elementsUtilities.sendElementKeys(telephoneField, telephone); //telephoneField.sendKeys(telephone);
 	}
 	public void selectNewsletterAsYES()
 	{
-		newsletterYES.click();
+		elementsUtilities.clickElement(newsletterYES);     //newsletterYES.click();
 	}
 	public void selectNewsletterAsNO()
 	{
-		 newsletterNo.click();
+		elementsUtilities.clickElement(newsletterNo);  //newsletterNo.click();
+	}
+	//=========Get WebElement ==============
+	public WebElement getFirstName() {
+		return fristname;
+	}
+
+	public WebElement getLastName() {
+		return lastname;
+	}
+
+	public WebElement getEmail() {
+		return emailField;
+	}
+	public WebElement getTelephone() {
+		return telephoneField;
+	}
+	//=========Get CSS Properties ==============
+	public String getFirstNameCSSProperty(String property) {
+		//return fristname.getCssValue(property);
+		return elementsUtilities.getCSSPropertyValues(fristname, property);
+	}
+	public String getLastNameCSSProperty(String property) {
+		//return lastname.getCssValue(property);
+		return elementsUtilities.getCSSPropertyValues(lastname, property);
+	}
+	public String getEmailCSSProperty(String property) {
+		//return lastname.getCssValue(property);
+		return elementsUtilities.getCSSPropertyValues(lastname, property);
+	}
+	public String getTelephoneCSSProperty(String property) {
+		//return telephoneField.getCssValue(property);
+		return elementsUtilities.getCSSPropertyValues(telephoneField, property);
 	}
 }

@@ -9,7 +9,7 @@ import pages.root.RootPage;
 public class MyAccountPage extends RootPage
 {
 	//WebDriver driver;
-	MyAccountPage(WebDriver driver)
+	public MyAccountPage(WebDriver driver)
 	{
 		super(driver);
 //		this.driver = driver;
@@ -20,15 +20,29 @@ public class MyAccountPage extends RootPage
 	
 	@FindBy(xpath = "//a[normalize-space()='Subscribe / unsubscribe to newsletter']") private WebElement newsletterOption;
 	
+	@FindBy(linkText = "Change your password")
+	private WebElement ChangeYourPassword;
+	
 	public boolean editYourAccountInformationIsDisplay()
 	{
-		return editYourAccountInformationLink.isDisplayed();
+		return elementsUtilities.elelemtIsDisplayed(editYourAccountInformationLink); //return editYourAccountInformationLink.isDisplayed();
 	}
 	
 	public NewsletterSubscription clickNewsletterLink()
 	{
-		newsletterOption.click();
+		elementsUtilities.clickElement(newsletterOption);    //newsletterOption.click();
 		//return new NewsletterSubscription(driver);
 		return new NewsletterSubscription(getDriver());
+	}
+	
+	public MyAccountInformationPage clickEditYourAccountInformationLink()
+	{
+		elementsUtilities.clickElement(editYourAccountInformationLink);  //editYourAccountInformationLink.click();
+		return new MyAccountInformationPage(getDriver());
+	}
+	
+	public ChangePassword clickChangeYourPasswordLink() {
+		elementsUtilities.clickElement(ChangeYourPassword);
+		return new ChangePassword(getDriver());
 	}
 }

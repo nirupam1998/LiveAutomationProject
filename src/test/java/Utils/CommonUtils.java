@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.Date;
 import java.util.Properties;
 
+import org.apache.commons.lang3.RandomStringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -34,6 +35,10 @@ public class CommonUtils
 		Date date = new Date();
 		return date.toString().replaceAll("\\s","").replaceAll("\\:","") + "@gmail.com";
 	}
+	public static String randomPasswordGenerate() {
+        String password = RandomStringUtils.randomAlphanumeric(12);
+        return password;
+    }
 	// element not loaded properly by the time
 	public static WebElement getValidationMessage(WebDriver driver, String xpathExpression) {
 	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
